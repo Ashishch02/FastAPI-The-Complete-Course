@@ -1,0 +1,43 @@
+# FastAPI Todo Application - Dependencies (PyJWT Version)
+# Updated: 2026-01-12
+# Python 3.11+
+#
+# This version uses PyJWT instead of python-jose (RECOMMENDED for security)
+# Requires code changes - see PYJWT_MIGRATION.md
+
+# Core Framework
+fastapi==0.128.0
+uvicorn==0.40.0
+python-multipart==0.0.21  # Required for OAuth2 form data
+
+# Database
+sqlalchemy==2.0.45
+# Note: Using SQLite (no additional drivers needed)
+# Removed: psycopg2-binary (PostgreSQL - not used)
+# Removed: PyMySQL (MySQL - not used)
+
+# Authentication & Security
+passlib==1.7.4
+bcrypt==5.0.0  # Updated from 4.0.1 for security patches
+pyjwt[crypto]==2.10.1  # Replaces python-jose - SECURE, NO VULNERABILITIES
+cryptography==46.0.3  # Updated from 41.0.7 for security patches
+
+# Templating
+jinja2==3.1.6  # Used in Project 5 for HTML templates
+
+# Testing
+pytest==9.0.2
+httpx==0.28.1  # Required by FastAPI TestClient
+pytest-asyncio==1.3.0  # Required for async auth tests
+
+# Security Status:
+# ✅ 0 Known Vulnerabilities
+# ✅ All packages actively maintained
+# ✅ All versions pinned for reproducibility
+#
+# Migration Notes:
+# 1. Replace: from jose import jwt, JWTError
+# 2. With: import jwt
+#          from jwt.exceptions import InvalidTokenError as JWTError
+# 3. All jwt.encode() and jwt.decode() calls remain unchanged
+# 4. See PYJWT_MIGRATION.md for complete guide

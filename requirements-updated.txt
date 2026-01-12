@@ -1,0 +1,42 @@
+# FastAPI Todo Application - Dependencies
+# Updated: 2026-01-12
+# Python 3.11+
+
+# Core Framework
+fastapi==0.128.0
+uvicorn==0.40.0
+python-multipart==0.0.21  # Required for OAuth2 form data
+
+# Database
+sqlalchemy==2.0.45
+# Note: Using SQLite (no additional drivers needed)
+# Removed: psycopg2-binary (PostgreSQL - not used)
+# Removed: PyMySQL (MySQL - not used)
+
+# Authentication & Security
+passlib==1.7.4
+bcrypt==5.0.0  # Updated from 4.0.1 for security patches
+
+# JWT - CRITICAL SECURITY NOTE:
+# Option 1 (RECOMMENDED): Migrate to PyJWT (requires code changes - see PYJWT_MIGRATION.md)
+# pyjwt[crypto]==2.10.1
+# cryptography==46.0.3
+
+# Option 2 (INTERIM): Keep python-jose (has CVE-2024-23342, abandoned since 2021)
+python-jose==3.5.0  # SECURITY WARNING: Vulnerable to CVE-2024-23342, migrate to PyJWT
+cryptography==46.0.3  # Updated from 41.0.7 for security patches
+
+# Templating
+jinja2==3.1.6  # Used in Project 5 for HTML templates
+
+# Testing
+pytest==9.0.2
+httpx==0.28.1  # Required by FastAPI TestClient
+pytest-asyncio==1.3.0  # Required for async auth tests
+# Removed: aiofiles (not currently used)
+
+# Development Notes:
+# - All versions pinned for reproducibility
+# - Run 'pip-audit' periodically to check for new vulnerabilities
+# - Consider moving test dependencies to requirements-dev.txt
+# - SECRET_KEY should be in environment variables, not hardcoded
